@@ -2,6 +2,7 @@ from pathlib import Path
 import pandas as pd
 
 from dataset import PCamDataset
+from torch.utils.data import DataLoader
 
 
 manifest_path = Path("data/csvs/train_fold_0.csv")
@@ -21,3 +22,12 @@ print("Image maximum:", sample["image"].max().item())
 print("Target shape:", sample["target"].shape)
 print("Target dtype:", sample["target"].dtype)
 print("Target value:", sample["target"].item())
+
+verification_loader = DataLoader(dataset, batch_size=16, shuffle=False)
+
+for batch in verification_loader:
+    print("Batch image shape:", batch["image"].shape)
+    print("Batch image dtype:", batch["image"].dtype)
+    print("Batch target shape:", batch["target"].shape)
+    print("Batch target dtype:", batch["target"].dtype)
+    break
