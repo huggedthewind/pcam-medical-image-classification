@@ -4,6 +4,7 @@ from torch.utils.data import DataLoader
 from args import get_args
 from dataset import PCamDataset
 from model import PCamClassifier
+from trainer import train_model
 import torch
 
 
@@ -29,13 +30,5 @@ for fold in range(5):
 	# 5. Initializing the model
 	model = PCamClassifier(backbone=args.backbone).to(device)
 
-	for batch in train_loader:
-		inputs = batch["image"].to(device)
-		targets = batch["target"].to(device)
-
-		outputs = model(inputs)
-
-		print("Input shape:", inputs.shape)
-		print("Target shape:", targets.shape)
-		print("Output shape:", outputs.shape)
-		break
+	# 6. Train the model
+	train_model(model, train_loader, val_loader, fold, device, args)

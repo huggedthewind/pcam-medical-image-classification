@@ -1,6 +1,7 @@
 import torchvision.models as models
 import torch
 
+
 class PCamClassifier(torch.nn.Module):
 	def __init__(self, backbone):
 		super(PCamClassifier, self).__init__()
