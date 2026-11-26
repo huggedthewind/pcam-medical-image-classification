@@ -1,6 +1,8 @@
 import torch.optim as optim
 import torch.nn as nn
 import torch
+from pathlib import Path
+from utils import plot_metric
 
 
 def train_model(model, train_loader, val_loader, fold, device, args):
@@ -10,6 +12,10 @@ def train_model(model, train_loader, val_loader, fold, device, args):
 	validation_losses = []
 	training_accuracies = []
 	validation_accuracies = []
+	best_val_loss = float("inf")
+	output_dir = Path(args.output_dir)
+	output_dir.mkdir(parents=True, exist_ok=True)
+	checkpoint_path = output_dir / f"best_model_fold_{fold}.pth"
 
 	for epoch in range(args.epochs):
 		model.train()
@@ -33,6 +39,10 @@ def train_model(model, train_loader, val_loader, fold, device, args):
 		train_loss = running_loss / len(train_loader)
 		train_losses.append(train_loss)
 		val_loss, val_accuracy = validate_model(model, val_loader, criterion, device)
+		if val_loss < best_val_loss:
+			best_val_loss = val_loss
+			torch.save(model.state_dict(), checkpoint_path)
+			print(f"Saved best model: {checkpoint_path}")
 		validation_losses.append(val_loss)
 		validation_accuracies.append(val_accuracy)
 		train_accuracy = correct_predictions / total_samples
@@ -44,6 +54,10 @@ def train_model(model, train_loader, val_loader, fold, device, args):
 			  f'Validation loss: {val_loss}.\n'
 			  f'Train accuracy: {train_accuracy}.\n'
 			  f'Validation accuracy: {val_accuracy}.')
+
+	plot_metric(train_losses, validation_losses, "Loss", fold, output_dir)
+	plot_metric(training_accuracies, validation_accuracies, "Accuracy", fold, output_dir)
+
 
 def validate_model(model, val_loader, criterion, device):
 	model.eval()
