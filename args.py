@@ -7,7 +7,7 @@ def get_args():
 	parser.add_argument('-output_dir', type=str, default='sessions')
 	parser.add_argument('-csv_dir', type=str, default='data/csvs')
 	parser.add_argument('-raw_data_dir', type=str, default='data/raw')
-	parser.add_argument('-epochs', type=int, default=50)
+	parser.add_argument('-epochs', type=int, default=20)
 	parser.add_argument('-bs', type=int, default=16, choices=[16, 32, 64, 128])
 	parser.add_argument('-lr', type=float, default=1e-3, choices=[1e-4, 1e-3])
 	parser.add_argument('-wd', type=float, default=1e-5, choices=[1e-5, 1e-7])

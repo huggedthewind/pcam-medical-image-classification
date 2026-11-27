@@ -4,9 +4,8 @@ from torch.utils.data import DataLoader
 from args import get_args
 from dataset import PCamDataset
 from model import PCamClassifier
-from trainer import train_model, validate_model
+from trainer import train_model
 import torch
-import os
 
 
 args = get_args()
@@ -33,6 +32,3 @@ for fold in range(5):
 
 	# 6. Train the model
 	train_model(model, train_loader, val_loader, fold, device, args)
-
-	# 7. Evaluate the model
-	val_loss, val_accuracy = validate_model(model, val_loader, device, os.path.join(args.out_dir, "best_model.pth"), args.out_dir)

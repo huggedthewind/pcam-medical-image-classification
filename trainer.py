@@ -3,6 +3,7 @@ import torch.nn as nn
 import torch
 from pathlib import Path
 from utils import plot_metric
+from tqdm import tqdm
 
 
 def train_model(model, train_loader, val_loader, fold, device, args):
@@ -23,7 +24,7 @@ def train_model(model, train_loader, val_loader, fold, device, args):
 		correct_predictions = 0
 		total_samples = 0
 
-		for batch in train_loader:
+		for batch in tqdm(train_loader, desc=f"Fold {fold + 1} | Epoch {epoch + 1}/{args.epochs} | Training", leave=False):
 			inputs = batch['image'].to(device)
 			labels = batch['target'].to(device)
 			optimizer.zero_grad()
@@ -66,7 +67,7 @@ def validate_model(model, val_loader, criterion, device):
 	total_samples = 0
 
 	with torch.no_grad():
-		for batch in val_loader:
+		for batch in tqdm(val_loader, desc="Validation", leave=False):
 			inputs = batch['image'].to(device)
 			labels = batch['target'].to(device)
 

@@ -62,3 +62,12 @@ for fold, (train_indices, val_indices) in enumerate(splits):
 	print("WSIs separated:", wsi_separated)
 	assert wsi_separated
 
+
+test_metadata_path = (raw_data_dir / "camelyonpatch_level_2_split_test_meta.csv")
+test_metadata = pd.read_csv(test_metadata_path, index_col=0)
+
+test_metadata["source_split"] = "test"
+test_metadata["sample_index"] = test_metadata.index
+test_metadata["label"] = (test_metadata["center_tumor_patch"].astype(int))
+
+test_metadata.to_csv(csv_dir / "test.csv", index=False)
