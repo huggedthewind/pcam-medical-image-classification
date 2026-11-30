@@ -14,13 +14,22 @@ csv_dir = Path(args.csv_dir)
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 print("Using device:", device)
 
+imagenet_normalization = transforms.Normalize(
+	mean=[0.485, 0.456, 0.406],
+	std=[0.229, 0.224, 0.225]
+)
+
 train_transform = transforms.Compose([
 	transforms.ToTensor(),
 	transforms.RandomHorizontalFlip(p=0.5),
-	transforms.RandomVerticalFlip(p=0.5)
+	transforms.RandomVerticalFlip(p=0.5),
+	imagenet_normalization
 ])
 
-validation_transform = transforms.ToTensor()
+validation_transform = transforms.Compose([
+	transforms.ToTensor(),
+	imagenet_normalization
+])
 
 folds_to_run = range(5) if args.fold is None else [args.fold]
 

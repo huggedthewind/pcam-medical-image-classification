@@ -7,7 +7,7 @@ class PCamClassifier(torch.nn.Module):
 		super(PCamClassifier, self).__init__()
 
 		if backbone == 'resnet18':
-			self.model = models.resnet18()
+			self.model = models.resnet18(weights=models.ResNet18_Weights.DEFAULT)
 		elif backbone == 'resnet34':
 			self.model = models.resnet34()
 		else:
