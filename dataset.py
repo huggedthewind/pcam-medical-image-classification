@@ -6,10 +6,10 @@ import torch
 
 
 class PCamDataset(Dataset):
-	def __init__(self, manifest, raw_data_dir):
+	def __init__(self, manifest, raw_data_dir, transform=None):
 		self.raw_data_dir = Path(raw_data_dir)
 		self.manifest = manifest
-		self.to_tensor = transforms.ToTensor()
+		self.transform = transform if transform is not None else transforms.ToTensor()
 
 	def __len__(self):
 		return len(self.manifest)
@@ -25,7 +25,7 @@ class PCamDataset(Dataset):
 
 		with h5py.File(img_path, "r") as file:
 			image = file["x"][sample_index]
-			image = self.to_tensor(image)
+			image = self.transform(image)
 
 		target = torch.tensor(int(label), dtype=torch.long)
 
